@@ -1,0 +1,22 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- TIP Logo Mark - White Version -->
+  <g id="logo-mark">
+    <!-- Flame/Drop -->
+    <path d="M30 8 C30 8, 26 12, 26 16 C26 19, 28 21, 30 21 C32 21, 34 19, 34 16 C34 12, 30 8, 30 8 Z" fill="#FFFFFF"/>
+    
+    <!-- T Shape Base -->
+    <rect x="15" y="22" width="30" height="28" rx="2" fill="#FFFFFF"/>
+    
+    <!-- Arch Cutouts -->
+    <path d="M20 50 L20 30 Q20 26, 24 26 L24 50 Z" fill="#1D97CB"/>
+    <path d="M36 50 L36 30 Q36 26, 32 26 L32 50 Z" fill="#1D97CB"/>
+    <path d="M28 50 L28 35 Q28 31, 32 31 L32 50 Z" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  
+  <!-- Text: TRUSTED IMMIGRATION PARTNERS -->
+  <g id="logo-text" fill="#FFFFFF">
+    <text x="55" y="22" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">TRUSTED</text>
+    <text x="55" y="35" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">IMMIGRATION</text>
+    <text x="55" y="48" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">PARTNERS</text>
+  </g>
+</svg>
