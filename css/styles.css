@@ -130,6 +130,11 @@ a {
 .logo img {
     height: 50px;
     width: auto;
+    transition: var(--transition);
+}
+
+.logo:hover img {
+    transform: scale(1.05);
 }
 
 .nav-menu {
@@ -276,7 +281,7 @@ a {
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-8px) scale(1.02);
     box-shadow: var(--shadow-lg);
 }
 
@@ -290,6 +295,12 @@ a {
     justify-content: center;
     margin-bottom: 24px;
     color: var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+    background-color: rgba(29, 151, 203, 0.2);
 }
 
 .service-card h3 {
@@ -330,6 +341,11 @@ a {
     font-weight: 700;
     margin-bottom: 8px;
     color: var(--white);
+    transition: var(--transition);
+}
+
+.stat-item:hover .stat-number {
+    transform: scale(1.1);
 }
 
 .stat-label {
@@ -352,6 +368,16 @@ a {
 .process-step {
     text-align: center;
     padding: 32px;
+    transition: var(--transition);
+}
+
+.process-step:hover {
+    transform: translateY(-4px);
+}
+
+.process-step:hover .step-number {
+    opacity: 0.6;
+    transform: scale(1.1);
 }
 
 .step-number {
@@ -360,6 +386,7 @@ a {
     color: var(--primary-dark-blue);
     opacity: 0.3;
     margin-bottom: 16px;
+    transition: var(--transition);
 }
 
 .process-step h3 {
@@ -383,6 +410,13 @@ a {
     padding: 32px;
     border-radius: var(--border-radius-lg);
     border-left: 4px solid var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+    border-left-width: 6px;
 }
 
 .testimonial-content {
@@ -531,8 +565,92 @@ a {
     }
 }
 
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .fade-in {
     animation: fadeInUp 0.6s ease;
+}
+
+.fade-in-left {
+    animation: fadeInLeft 0.6s ease;
+}
+
+.fade-in-right {
+    animation: fadeInRight 0.6s ease;
+}
+
+.scale-in {
+    animation: scaleIn 0.5s ease;
+}
+
+.slide-down {
+    animation: slideDown 0.4s ease;
+}
+
+.stagger-1 {
+    animation-delay: 0.1s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+    opacity: 0;
+    animation-fill-mode: forwards;
 }
 
 @media (max-width: 768px) {

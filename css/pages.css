@@ -76,6 +76,11 @@
 }
 
 .value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.value-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
 }
@@ -90,6 +95,12 @@
     justify-content: center;
     margin-bottom: 24px;
     color: var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.value-card:hover .value-icon {
+    transform: scale(1.15) rotate(-5deg);
+    background-color: rgba(29, 151, 203, 0.2);
 }
 
 .value-card h3 {
@@ -149,6 +160,13 @@
     padding: 32px;
     border-radius: var(--border-radius-lg);
     border-left: 4px solid var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.transparency-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow-md);
+    border-left-width: 6px;
 }
 
 .transparency-card h3 {
@@ -167,10 +185,27 @@
     align-items: center;
     gap: 8px;
     transition: var(--transition);
+    position: relative;
 }
 
 .link-arrow:hover {
     gap: 12px;
+    transform: translateX(4px);
+}
+
+.link-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.link-arrow:hover::after {
+    width: 100%;
 }
 
 .leadership {
@@ -187,6 +222,16 @@
 
 .team-member {
     text-align: center;
+    transition: var(--transition);
+}
+
+.team-member:hover {
+    transform: translateY(-8px);
+}
+
+.team-member:hover .photo-placeholder {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
 }
 
 .member-photo {
@@ -199,6 +244,7 @@
     background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--light-blue) 100%);
     border-radius: 50%;
     margin: 0 auto;
+    transition: var(--transition);
 }
 
 .team-member h3 {
@@ -241,6 +287,7 @@
 .service-item:hover {
     border-color: var(--primary-dark-blue);
     box-shadow: var(--shadow-md);
+    transform: translateY(-6px) scale(1.02);
 }
 
 .service-item h3 {
@@ -299,6 +346,13 @@
     padding: 24px;
     border-radius: var(--border-radius);
     margin: 32px 0;
+    transition: var(--transition);
+}
+
+.info-box:hover {
+    background-color: rgba(29, 151, 203, 0.08);
+    border-left-width: 6px;
+    transform: translateX(4px);
 }
 
 .info-box h4 {
@@ -413,6 +467,13 @@
     box-shadow: var(--shadow-sm);
     margin-bottom: 32px;
     border-left: 4px solid var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.story-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+    border-left-width: 6px;
 }
 
 .story-card h3 {
@@ -446,7 +507,8 @@
 
 .resource-card:hover {
     border-color: var(--primary-dark-blue);
-    transform: translateY(-4px);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: var(--shadow-md);
 }
 
 .resource-icon {
@@ -459,6 +521,12 @@
     justify-content: center;
     margin-bottom: 20px;
     color: var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.resource-card:hover .resource-icon {
+    transform: scale(1.1) rotate(5deg);
+    background-color: rgba(29, 151, 203, 0.2);
 }
 
 .contact-grid {
@@ -500,6 +568,12 @@
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-sm);
     text-align: center;
+    transition: var(--transition);
+}
+
+.partner-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
 }
 
 .partner-card h3 {
