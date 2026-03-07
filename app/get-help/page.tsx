@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Dialog from '../components/Dialog';
 
 export default function GetHelp() {
   const [formData, setFormData] = useState({
@@ -16,21 +17,81 @@ export default function GetHelp() {
     documents: null as File[] | null
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [filePreviews, setFilePreviews] = useState<Array<{file: File, preview: string}>>([]);
+  const [isDragging, setIsDragging] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Legal help request submitted:', formData);
-    alert('Thank you for your request. Our legal team will review your case and contact you within 24-48 hours.');
-    setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      caseType: '',
-      urgency: '',
-      description: '',
-      preferredContact: '',
-      documents: null
-    });
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const formDataToSend = new FormData();
+      formDataToSend.append('firstName', formData.firstName);
+      formDataToSend.append('lastName', formData.lastName);
+      formDataToSend.append('email', formData.email);
+      formDataToSend.append('phone', formData.phone);
+      formDataToSend.append('caseType', formData.caseType);
+      formDataToSend.append('urgency', formData.urgency);
+      formDataToSend.append('description', formData.description);
+      formDataToSend.append('preferredContact', formData.preferredContact);
+
+      // Append files if any
+      if (formData.documents && formData.documents.length > 0) {
+        formData.documents.forEach((file) => {
+          formDataToSend.append('documents', file);
+        });
+      }
+
+      const response = await fetch('/api/submit-help-request', {
+        method: 'POST',
+        body: formDataToSend,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to submit request');
+      }
+
+      // Show success dialog
+      setShowSuccessDialog(true);
+      
+      // Revoke all object URLs
+      filePreviews.forEach(preview => {
+        if (preview.preview.startsWith('blob:')) {
+          URL.revokeObjectURL(preview.preview);
+        }
+      });
+
+      // Reset form
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        caseType: '',
+        urgency: '',
+        description: '',
+        preferredContact: '',
+        documents: null
+      });
+
+      setFilePreviews([]);
+
+      // Reset file input
+      const fileInput = document.getElementById('documents') as HTMLInputElement;
+      if (fileInput) fileInput.value = '';
+
+    } catch (error) {
+      console.error('Submission error:', error);
+      setSubmitError(error instanceof Error ? error.message : 'Failed to submit request. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -40,13 +101,119 @@ export default function GetHelp() {
     });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
+      const files = Array.from(e.target.files);
+      const previews: Array<{file: File, preview: string}> = [];
+
+      for (const file of files) {
+        if (file.type.startsWith('image/')) {
+          // For images, create object URL
+          previews.push({
+            file,
+            preview: URL.createObjectURL(file)
+          });
+        } else if (file.type === 'application/pdf') {
+          // For PDFs, use a PDF icon placeholder
+          previews.push({
+            file,
+            preview: 'pdf'
+          });
+        } else {
+          // For other documents, use a document icon
+          previews.push({
+            file,
+            preview: 'document'
+          });
+        }
+      }
+
+      setFilePreviews(prev => [...prev, ...previews]);
       setFormData({
         ...formData,
-        documents: Array.from(e.target.files)
+        documents: [...(formData.documents || []), ...files]
       });
     }
+  };
+
+  const removeFile = (index: number) => {
+    const newPreviews = filePreviews.filter((_, i) => i !== index);
+    const newDocuments = formData.documents?.filter((_, i) => i !== index) || null;
+    
+    // Revoke object URL to prevent memory leaks
+    if (filePreviews[index].preview.startsWith('blob:')) {
+      URL.revokeObjectURL(filePreviews[index].preview);
+    }
+    
+    setFilePreviews(newPreviews);
+    setFormData({
+      ...formData,
+      documents: newDocuments && newDocuments.length > 0 ? newDocuments : null
+    });
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const droppedFiles = Array.from(e.dataTransfer.files);
+    
+    // Filter for allowed file types
+    const allowedTypes = [
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'image/jpeg',
+      'image/jpg',
+      'image/png'
+    ];
+
+    const validFiles = droppedFiles.filter(file => allowedTypes.includes(file.type));
+    
+    if (validFiles.length === 0) {
+      alert('Please drop only PDF, DOC, DOCX, JPG, or PNG files.');
+      return;
+    }
+
+    const previews: Array<{file: File, preview: string}> = [];
+
+    for (const file of validFiles) {
+      if (file.type.startsWith('image/')) {
+        previews.push({
+          file,
+          preview: URL.createObjectURL(file)
+        });
+      } else if (file.type === 'application/pdf') {
+        previews.push({
+          file,
+          preview: 'pdf'
+        });
+      } else {
+        previews.push({
+          file,
+          preview: 'document'
+        });
+      }
+    }
+
+    setFilePreviews(prev => [...prev, ...previews]);
+    setFormData({
+      ...formData,
+      documents: [...(formData.documents || []), ...validFiles]
+    });
   };
 
   return (
@@ -226,7 +393,133 @@ export default function GetHelp() {
 
               <div className="form-group">
                 <label htmlFor="documents">Upload Supporting Documents (Optional)</label>
-                <div className="file-upload">
+                
+                {/* File previews */}
+                {filePreviews.length > 0 && (
+                  <div style={{ 
+                    display: 'grid', 
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', 
+                    gap: '16px', 
+                    marginBottom: '16px' 
+                  }}>
+                    {filePreviews.map((item, index) => (
+                      <div 
+                        key={index}
+                        style={{
+                          position: 'relative',
+                          border: '2px solid #e2e8f0',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          backgroundColor: '#f8fafc'
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => removeFile(index)}
+                          style={{
+                            position: 'absolute',
+                            top: '-8px',
+                            right: '-8px',
+                            width: '24px',
+                            height: '24px',
+                            borderRadius: '50%',
+                            backgroundColor: '#ef4444',
+                            color: 'white',
+                            border: 'none',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '14px',
+                            fontWeight: 'bold',
+                            zIndex: 10
+                          }}
+                        >
+                          ×
+                        </button>
+                        
+                        {item.preview === 'pdf' ? (
+                          <div style={{ 
+                            width: '100%', 
+                            height: '120px', 
+                            display: 'flex', 
+                            flexDirection: 'column',
+                            alignItems: 'center', 
+                            justifyContent: 'center',
+                            backgroundColor: '#dc2626',
+                            borderRadius: '4px',
+                            color: 'white'
+                          }}>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                              <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            <span style={{ fontSize: '12px', marginTop: '8px', fontWeight: '600' }}>PDF</span>
+                          </div>
+                        ) : item.preview === 'document' ? (
+                          <div style={{ 
+                            width: '100%', 
+                            height: '120px', 
+                            display: 'flex', 
+                            flexDirection: 'column',
+                            alignItems: 'center', 
+                            justifyContent: 'center',
+                            backgroundColor: '#3b82f6',
+                            borderRadius: '4px',
+                            color: 'white'
+                          }}>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                              <polyline points="14 2 14 8 20 8"></polyline>
+                              <line x1="16" y1="13" x2="8" y2="13"></line>
+                              <line x1="16" y1="17" x2="8" y2="17"></line>
+                              <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <span style={{ fontSize: '12px', marginTop: '8px', fontWeight: '600' }}>DOC</span>
+                          </div>
+                        ) : (
+                          <img 
+                            src={item.preview} 
+                            alt={item.file.name}
+                            style={{ 
+                              width: '100%', 
+                              height: '120px', 
+                              objectFit: 'cover', 
+                              borderRadius: '4px' 
+                            }}
+                          />
+                        )}
+                        
+                        <p style={{ 
+                          fontSize: '11px', 
+                          marginTop: '8px', 
+                          marginBottom: 0,
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                          color: '#64748b'
+                        }}>
+                          {item.file.name}
+                        </p>
+                        <p style={{ 
+                          fontSize: '10px', 
+                          marginTop: '4px',
+                          marginBottom: 0,
+                          color: '#94a3b8'
+                        }}>
+                          {(item.file.size / 1024).toFixed(1)} KB
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div 
+                  className="file-upload"
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                >
                   <input
                     type="file"
                     id="documents"
@@ -234,17 +527,46 @@ export default function GetHelp() {
                     onChange={handleFileChange}
                     multiple
                     accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    style={{ display: 'none' }}
                   />
-                  <label htmlFor="documents" style={{ cursor: 'pointer', display: 'block' }}>
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ margin: '0 auto 16px', display: 'block' }}>
+                  <label 
+                    htmlFor="documents" 
+                    style={{ 
+                      cursor: 'pointer', 
+                      display: 'block', 
+                      textAlign: 'center', 
+                      padding: '32px', 
+                      border: isDragging ? '2px dashed #1d97cb' : '2px dashed #cbd5e1', 
+                      borderRadius: '8px',
+                      backgroundColor: isDragging ? '#f0f9ff' : 'transparent',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    <svg 
+                      width="48" 
+                      height="48" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      style={{ 
+                        margin: '0 auto 16px', 
+                        display: 'block', 
+                        color: isDragging ? '#1d97cb' : '#64748b',
+                        transition: 'color 0.2s ease'
+                      }}
+                    >
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="17 8 12 3 7 8"></polyline>
                       <line x1="12" y1="3" x2="12" y2="15"></line>
                     </svg>
-                    <p style={{ margin: 0, color: 'var(--text-light)' }}>
-                      {formData.documents && formData.documents.length > 0
-                        ? `${formData.documents.length} file(s) selected`
-                        : 'Click to upload or drag and drop'}
+                    <p style={{ 
+                      margin: 0, 
+                      color: isDragging ? '#1d97cb' : 'var(--text-light)', 
+                      fontWeight: '500',
+                      transition: 'color 0.2s ease'
+                    }}>
+                      {isDragging ? 'Drop files here' : 'Click to upload or drag and drop'}
                     </p>
                     <p style={{ fontSize: '0.875rem', color: 'var(--text-light)', marginTop: '8px' }}>
                       PDF, DOC, DOCX, JPG, PNG (Max 10MB per file)
@@ -257,7 +579,26 @@ export default function GetHelp() {
                 <p><strong>Note:</strong> This form is for requesting legal assistance. All information provided is confidential. By submitting this form, you agree to our privacy policy and understand that this does not establish an attorney-client relationship until formally agreed upon.</p>
               </div>
 
-              <button type="submit" className="btn btn-primary btn-large">Submit Request</button>
+              {submitError && (
+                <div style={{ 
+                  padding: '16px', 
+                  backgroundColor: '#fee', 
+                  border: '1px solid #fcc', 
+                  borderRadius: '8px', 
+                  marginBottom: '16px',
+                  color: '#c33'
+                }}>
+                  <strong>Error:</strong> {submitError}
+                </div>
+              )}
+
+              <button 
+                type="submit" 
+                className="btn btn-primary btn-large"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Submitting...' : 'Submit Request'}
+              </button>
             </form>
           </div>
         </div>
@@ -273,6 +614,15 @@ export default function GetHelp() {
           </div>
         </div>
       </section>
+
+      <Dialog
+        isOpen={showSuccessDialog}
+        onClose={() => setShowSuccessDialog(false)}
+        title="Request Submitted Successfully"
+        message="Thank you for your request. Our legal team will review your case and contact you within 24-48 hours."
+        type="alert"
+        confirmText="OK"
+      />
 
       <section className="additional-resources">
         <div className="container">
