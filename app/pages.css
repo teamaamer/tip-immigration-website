@@ -601,6 +601,424 @@
     font-weight: 700;
 }
 
+.services-detail {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.service-detail-item {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--off-white);
+}
+
+.service-detail-item:last-child {
+    border-bottom: none;
+}
+
+.service-detail-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.service-detail-icon {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(29, 151, 203, 0.1);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--primary-dark-blue);
+}
+
+.service-features {
+    list-style: none;
+    margin: 24px 0;
+}
+
+.service-features li {
+    padding-left: 32px;
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--text-light);
+}
+
+.service-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-dark-blue);
+    font-weight: 700;
+}
+
+.impact-stories {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.impact-story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.impact-story {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.impact-story:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.annual-report {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.report-card {
+    background-color: var(--off-white);
+    padding: 40px;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+}
+
+.resources-page {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.resources-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.link-arrow {
+    color: var(--primary-dark-blue);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.link-arrow:hover {
+    gap: 12px;
+    transform: translateX(4px);
+}
+
+.link-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-dark-blue);
+    transition: var(--transition);
+}
+
+.link-arrow:hover::after {
+    width: 100%;
+}
+
+.faq-section {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.faq-item {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.helpful-links {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.link-card {
+    background-color: var(--off-white);
+    padding: 32px;
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+}
+
+.link-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.external-link {
+    color: var(--primary-dark-blue);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.contact-methods {
+    margin-top: 32px;
+}
+
+.contact-method {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(29, 151, 203, 0.1);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-dark-blue);
+    flex-shrink: 0;
+}
+
+.contact-form-wrapper {
+    background-color: var(--off-white);
+    padding: 40px;
+    border-radius: var(--border-radius-lg);
+}
+
+.contact-form {
+    margin-top: 32px;
+}
+
+.get-help-intro {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.help-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.help-feature {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.help-feature svg {
+    color: var(--primary-dark-blue);
+    flex-shrink: 0;
+}
+
+.help-form-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.help-form {
+    margin-top: 32px;
+}
+
+.form-notice {
+    background-color: rgba(29, 151, 203, 0.05);
+    padding: 16px;
+    border-radius: var(--border-radius);
+    margin-bottom: 24px;
+    font-size: 0.875rem;
+}
+
+.emergency-help {
+    padding: 80px 0;
+    background-color: var(--light-blue);
+    color: var(--white);
+    text-align: center;
+}
+
+.emergency-content h2 {
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+.emergency-content p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.125rem;
+}
+
+.emergency-phone {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 24px 0;
+    transition: var(--transition);
+}
+
+.emergency-phone:hover {
+    transform: scale(1.05);
+}
+
+.emergency-note {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.additional-resources {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.resource-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.resource-link-card {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.resource-link-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.partnership-intro {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.partnership-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.partnership-card {
+    background-color: var(--off-white);
+    padding: 40px;
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+}
+
+.partnership-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.partnership-icon {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(29, 151, 203, 0.1);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--primary-dark-blue);
+}
+
+.partnership-card ul {
+    list-style: none;
+    margin: 24px 0;
+}
+
+.partnership-card ul li {
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--text-light);
+}
+
+.partnership-card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 8px;
+    color: var(--primary-dark-blue);
+    font-weight: 700;
+}
+
+.partnership-form-section {
+    padding: 80px 0;
+    background-color: var(--off-white);
+}
+
+.partnership-form {
+    margin-top: 32px;
+}
+
+.impact-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.impact-stat {
+    padding: 32px;
+}
+
+.impact-stat .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-dark-blue);
+    margin-bottom: 16px;
+}
+
+.impact-stat p {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
 @media (max-width: 768px) {
     .content-grid,
     .contact-grid {
